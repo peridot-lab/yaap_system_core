@@ -1484,8 +1484,10 @@ void PropertyInit() {
     // Report a valid verified boot chain to make Google SafetyNet integrity
     // checks pass. This will disable the read only props protection while
     // being set
-    if (!IsRecoveryMode()) {
-      SetSafetyNetProps();
+    if (SPOOF_SAFETYNET) {
+      if (!IsRecoveryMode()) {
+        SetSafetyNetProps();
+      }
     }
 }
 
