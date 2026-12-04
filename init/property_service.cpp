@@ -1407,32 +1407,6 @@ static void ProcessBootconfig() {
     });
 }
 
-static void SetSafetyNetProps() {
-    std::string error;
-    std::string build_type = android::base::GetProperty("ro.build.type", "");
-
-    if (build_type == "user") {
-        // Disable prop security
-        weaken_prop_security = true;
-
-        // Array of property-value pairs to set
-        std::vector<std::pair<std::string, std::string>> properties = {
-            {"ro.boot.flash.locked", "1"},
-            {"ro.boot.verifiedbootstate", "green"},
-            {"ro.boot.veritymode", "enforcing"},
-            {"ro.boot.vbmeta.device_state", "locked"}
-        };
-
-        // Iterate through the vector and set properties
-        for (const auto& prop : properties) {
-            PropertySetNoSocket(prop.first, prop.second, &error);
-        }
-
-        // Restore prop security
-        weaken_prop_security = false;
-    }
-}
-
 void PropertyInit() {
     selinux_callback cb;
     cb.func_audit = PropertyAuditCallback;
@@ -1461,13 +1435,6 @@ void PropertyInit() {
 
     PropertyLoadBootDefaults();
     PropertyLoadDerivedDefaults();
-
-    // Report a valid verified boot chain to make Google SafetyNet integrity
-    // checks pass. This will disable the read only props protection while
-    // being set
-    if (!IsRecoveryMode()) {
-      SetSafetyNetProps();
-    }
 }
 
 static void HandleInitSocket() {
