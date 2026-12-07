@@ -401,7 +401,7 @@ static std::optional<uint32_t> PropertySet(const std::string& name, const std::s
         prop_info* pi = (prop_info*)__system_property_find(name.c_str());
         if (pi != nullptr) {
             // ro.* properties are actually "write-once".
-            if (StartsWith(name, "ro.") && !weaken_prop_security) &&
+            if (StartsWith(name, "ro.") && !weaken_prop_security &&
                 !StartsWith(name, "ro.boot.vbmeta.")) {
                 *error = "Read-only property was already set";
                 return {PROP_ERROR_READ_ONLY_PROPERTY};
@@ -1493,17 +1493,22 @@ static void SetSafetyNetProps() {
             {"ro.system_ext.build.type", "user"},
             {"ro.vendor.build.type", "user"},
             {"ro.vendor_dlkm.build.type", "user"},
+            {"ro.system_dlkm.build.type", "user"},
             {"ro.oem_unlock_supported", "0"},
             {"ro.is_ever_orange", "0"},
             {"ro.secureboot.devicelock", "1"},
-            {"ro.secureboot.lockstate", "locked"}
+            {"ro.secureboot.lockstate", "locked"},
             {"vendor.boot.vbmeta.device_state", "locked"},
             {"vendor.boot.verifiedbootstate", "green"}
         };
 
         // Iterate through the vector and set properties
-        for (const auto& prop : properties) {
-            PropertySetNoSocket(prop.first, prop.second, &error);
+        for (const auto& [name, value] : properties) {
+            uint32_t res = PropertySetNoSocket(name, value, &error);
+            if (res != PROP_SUCCESS) {
+                LOG(ERROR) << "Failed to set property '" << name << "' to '" << value
+                           << "': err=" << res << " (" << error << ")";
+            }
         }
     }
 }
@@ -1555,11 +1560,13 @@ void PropertyInit() {
     PropertyLoadDerivedDefaults();
 
     // Report a valid verified boot chain to make Google SafetyNet integrity
-    // checks pass. This will disable the read only props protection while
-    // being set
+    // checks pass. ro.* props are write-once, so the protection must be
+    // weakened while these are being overridden.
     if (SPOOF_SAFETYNET) {
       if (!IsRecoveryMode()) {
+        weaken_prop_security = true;
         SetSafetyNetProps();
+        weaken_prop_security = false;
       }
     }
 }
