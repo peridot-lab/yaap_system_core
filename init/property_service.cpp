@@ -1442,6 +1442,10 @@ static void SetSafetyNetProps() {
             {"ro.system_ext.build.type", "user"},
             {"ro.vendor.build.type", "user"},
             {"ro.vendor_dlkm.build.type", "user"},
+            {"ro.oem_unlock_supported", "0"},
+            {"ro.is_ever_orange", "0"},
+            {"ro.secureboot.devicelock", "1"},
+            {"ro.secureboot.lockstate", "locked"}
             {"vendor.boot.vbmeta.device_state", "locked"},
             {"vendor.boot.verifiedbootstate", "green"}
         };
