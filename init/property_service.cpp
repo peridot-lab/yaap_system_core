@@ -1420,7 +1420,26 @@ static void SetSafetyNetProps() {
             {"ro.boot.flash.locked", "1"},
             {"ro.boot.verifiedbootstate", "green"},
             {"ro.boot.veritymode", "enforcing"},
-            {"ro.boot.vbmeta.device_state", "locked"}
+            {"ro.boot.vbmeta.device_state", "locked"},
+            {"ro.boot.warranty_bit", "0"},
+            {"ro.warranty_bit", "0"},
+            {"ro.debuggable", "0"},
+            {"ro.secure", "1"},
+            {"ro.build.type", "user"},
+            {"ro.build.keys", "release-keys"},
+            {"ro.build.tags", "release-keys"},
+            {"ro.system.build.tags", "release-keys"},
+            {"ro.vendor.boot.warranty_bit", "0"},
+            {"ro.vendor.warranty_bit", "0"},
+            {"ro.bootimage.build.type", "user"},
+            {"ro.product.build.type", "user"},
+            {"ro.odm.build.type", "user"},
+            {"ro.system.build.type", "user"},
+            {"ro.system_ext.build.type", "user"},
+            {"ro.vendor.build.type", "user"},
+            {"ro.vendor_dlkm.build.type", "user"},
+            {"vendor.boot.vbmeta.device_state", "locked"},
+            {"vendor.boot.verifiedbootstate", "green"}
         };
 
         // Iterate through the vector and set properties
