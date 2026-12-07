@@ -1488,7 +1488,6 @@ static void SetSafetyNetProps() {
             {"ro.odm.build.type", "user"},
             {"ro.force.debuggable", "0"},
             {"ro.adb.secure", "1"},
-            {"sys.oem_unlock_allowed", "0"},
             {"ro.crypto.state", "encrypted"},
             {"ro.system.build.type", "user"},
             {"ro.system_ext.build.type", "user"},
